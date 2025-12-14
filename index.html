@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTECH Launchpad | Build Your Profile</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div id="welcome-screen">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+
+        <header class="landing-header">
+            <div class="brand-logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/1356/1356479.png" alt="Rocket">
+                BTECH Launchpad
+            </div>
+            <nav class="nav-menu">
+                <span class="nav-item" onclick="showComingSoon()">Internships</span>
+                <span class="nav-item" onclick="showComingSoon()">Jobs</span>
+                <span class="nav-item" onclick="showComingSoon()">Community</span>
+            </nav>
+        </header>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <img src="https://cdn-icons-png.flaticon.com/512/1356/1356479.png" class="rocket-icon-large"
+                    alt="BTECH Launchpad">
+
+                <h1 class="hero-title">BTECH Launchpad</h1>
+                <p class="hero-subtitle">The Ultimate Career Hub for BTECH Students. Build your profile, connect with
+                    community, and launch your career.</p>
+
+                <div class="cta-actions">
+                    <button class="cta-button primary" onclick="enterPortfolio()" Show Sample Profile <img
+                        src="https://cdn-icons-png.flaticon.com/512/271/271228.png" style="width: 16px; height: 16px;"
+                        alt="my Arrow">
+                        <p># </p> <img src="" alt="">
+                    </button>
+
+                    <button class="cta-button secondary" onclick="openProfileCreator()">
+                        Create Your Profile
+                        <img src="https://cdn-icons-png.flaticon.com/512/992/992651.png"
+                            style="width: 16px; height: 16px; filter: invert(1);" alt="Plus">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="creator-modal" style="display: none;">
+        <div class="creator-content">
+            <button class="btn-close-creator" onclick="closeProfileCreator()">×</button>
+            <h2 id="modal-title">Create Your Profile</h2>
+
+            <form onsubmit="handleProfileSubmission(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="p-name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Current Role</label>
+                        <input type="text" id="p-role" class="form-input" placeholder="e.g. BTECH Student" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">University / College</label>
+                    <select id="p-university" class="form-input">
+                        <option value="Sagar institute of research and technology, Bhopal">Sagar institute of research
+                            and technology, Bhopal</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">BTECH Specialization</label>
+                    <select id="p-specialization" class="form-input">
+                        <option value="AI & Data Science">AI & Data Science</option>
+                        <option value="Cloud Computing">Cloud Computing</option>
+                        <option value="Cyber Security">Cyber Security</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Artificial Intelligence">Artificial Intelligence</option>
+                        <option value="General">General</option>
+                        <option value="Web Developer">Web Developer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">About Me (Bio)</label>
+                    <textarea id="p-about" class="form-textarea"
+                        placeholder="Write a short bio about yourself..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="p-email" class="form-input" placeholder="you@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" id="p-location" class="form-input" placeholder="e.g. Mumbai, India">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Key Skills (Comma separated)</label>
+                    <input type="text" id="p-skills" class="form-input" placeholder="e.g. Python, Java, HTML, SQL">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Add Project (Name - Description)</label>
+                    <textarea id="p-projects" class="form-textarea"
+                        placeholder="e.g. Library System - Built using C++ and file handling."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Project Screenshot/File (Optional)</label>
+                    <input type="file" id="p-project-file" class="form-input" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Profile Picture</label>
+                    <input type="file" id="p-avatar" class="form-input" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn-launch">Save & Launch Profile 🚀</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-wrapper" id="portfolio-wrapper">
+        <div class="container" id="portfolio-container">
+
+            <aside class="sidebar slide-up delay-100">
+                <button class="action-btn share-profile-btn" onclick="shareProfile()" title="Share Profile">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2550/2550207.png"
+                        style="width: 16px; height: 16px; filter: invert(1);">
+                </button>
+                <button class="action-btn edit-profile-btn" onclick="openProfileCreator()"
+                    title="Edit Profile">✎</button>
+
+                <div class="avatar">
+                    <img id="display-avatar"
+                        src="https://static.vecteezy.com/system/resources/previews/046/035/246/non_2x/business-man-silhouette-man-with-suit-standing-illustration-business-man-logo-vector.jpg"
+                        alt="Profile Picture">
+                </div>
+                <h1 id="display-name" class="name">YASH PRATAP SINGH</h1>
+                <p id="display-role" class="title-card">Undergraduate Student</p>
+
+                <div class="sidebar-section slide-up delay-200">
+                    <h3>Skills</h3>
+                    <div id="display-skills" class="tags-container">
+                        <span class="tag"><img
+                                src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg"
+                                alt="Python"> Python</span>
+                        <span class="tag"><img
+                                src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg"
+                                alt="C++"> C++</span>
+                        <span class="tag"><img
+                                src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg"
+                                alt="SQL"> SQL</span>
+                        <span class="tag"><img
+                                src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg"
+                                alt="HTML"> HTML</span>
+                        <span class="tag"><img
+                                src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg"
+                                alt="CSS"> CSS</span>
+                        <span class="tag"><img
+                                src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg"
+                                alt="JavaScript"> JavaScript</span>
+                    </div>
+                </div>
+
+                <hr class="separator slide-up delay-300">
+
+                <div class="sidebar-section slide-up delay-300">
+                    <h3>Connect With Me</h3>
+                    <div class="socials-container">
+                        <a href="#"><img class="social-icon"
+                                src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linkedin/linkedin-original.svg"
+                                alt="LinkedIn"></a>
+                        <a href="#"><img class="social-icon"
+                                src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg"
+                                alt="Instagram"></a>
+                        <a href="#"><img class="social-icon"
+                                src="https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg"
+                                alt="GitHub" style="filter: invert(1);"></a>
+                        <a href="#"><img class="social-icon"
+                                src="https://raw.githubusercontent.com/devicons/devicon/master/icons/facebook/facebook-original.svg"
+                                alt="Facebook"></a>
+                    </div>
+                </div>
+
+                <hr class="separator slide-up delay-400">
+
+                <div class="sidebar-section slide-up delay-400">
+                    <h3>Communication Languages</h3>
+                    <div class="tags-container">
+                        <span class="tag">English</span>
+                        <span class="tag">हिन्दी</span>
+                    </div>
+                </div>
+
+                <hr class="separator slide-up delay-500">
+
+                <div class="contact-me-section slide-up delay-500">
+                    <div class="contact-item">
+                        <div class="icon"><img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email">
+                        </div>
+                        <div class="contact-text"><span class="label">Email</span><br><a id="display-email-link"
+                                href="mailto:yashbundela018@gmail.com">yashbundela018@gmail.com</a></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><img src="https://img.icons8.com/fluency/48/map-pin.png" alt="Location"></div>
+                        <div class="contact-text"><span class="label">Current Location</span><br>
+                            <address id="display-location">Bhopal, India</address>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <nav class="navbar slide-up delay-200">
+                    <a href="#" class="main-nav-link active">About</a>
+                    <a href="#" onclick="showComingSoon()" class="main-nav-link">Internships</a>
+                    <a href="#" onclick="showComingSoon()" class="main-nav-link">Jobs</a>
+                    <a href="#" onclick="showComingSoon()" class="main-nav-link">Community</a>
+                    <a href="#" onclick="showComingSoon()" class="main-nav-link">Contact</a>
+                </nav>
+
+                <section>
+                    <h2 class="article-title slide-up delay-300">About Me</h2>
+                    <p id="display-about" class="about-text slide-up delay-400">
+                        I am a passionate Bachelor of Computer Science Engineering student with a keen interest in web
+                        technologies and software development. My goal is to become a full-stack developer, creating
+                        seamless and user-friendly web experiences from end to end. I am constantly learning and
+                        exploring new technologies to build a strong foundation for my career in the tech industry.
+                    </p>
+
+                    <div class="education-wrapper slide-up delay-500">
+                        <h3 class="section-title" style="font-size: 1.4em; margin-bottom: 15px;">Education</h3>
+                        <div class="education-card">
+                            <img src="data:image/png;base64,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"
+                                alt="Sirt Logo" class="uni-logo">
+                            <div class="edu-details">
+                                <h4 id="display-uni">Sagar institute of research and technology, Bhopal</h4>
+                                <p id="display-course">B tech (Computer Science Engineering) - Undergraduate Student</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="section-title slide-up delay-600">Current Status</h2>
+                    <div class="status-card slide-up delay-600">
+                        <h3>
+                            <img src="https://cdn-icons-png.flaticon.com/512/1356/1356479.png" alt="Rocket">
+                            PBL Project: Btech Launchpad
+                        </h3>
+                        <ul>
+                            <li>As the <b>Community & Growth Manager</b>, I am a core team member of the "Btech
+                                Launchpad"
+                                project, where my focus is on strategic user engagement and platform expansion.</li>
+                            <li>My primary role involves <b>driving platform growth</b> through targeted outreach and
+                                marketing, while also <b>engaging with the student community</b> to collect valuable
+                                feedback.</li>
+                            <li>I am dedicated to <b>enhancing user success</b> by helping them create impactful
+                                profiles and ensuring they have a seamless experience.</li>
+                        </ul>
+                    </div>
+
+                    <section id="projects" class="projects-section slide-up delay-700">
+                        <h2 id="project-section-title" class="section-title">Projects by Raj</h2>
+                        <div class="service-list" id="project-list">
+                            <div class="service-item">
+                                <div class="icon"><img src="https://cdn-icons-png.flaticon.com/512/1356/1356479.png"
+                                        alt="BTECH Launchpad"></div>
+                                <h3>BTECH Launchpad</h3>
+                                <p>A career hub for BTECH students offering profile building, internships, and community
+                                    connection.</p>
+                            </div>
+                            <div class="service-item view-more-card" onclick="revealProjects()">
+                                <div class="icon" style="justify-content: center; width: 100%;"><img
+                                        src="https://cdn-icons-png.flaticon.com/512/1087/1087840.png"
+                                        style="width: 45px; height: 45px; filter: invert(1);" alt="My Projects"></div>
+                                <h3 style="text-align: center; color: white;">View All Projects</h3>
+                                <p style="text-align: center; color: #a0a0a0;">Click here to see more of my work.</p>
+                            </div>
+                            <div class="service-item hidden-project" style="display: none;">
+                                <div class="icon"><img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png"
+                                        alt="Student Database"></div>
+                                <h3>Student Mgmt. System</h3>
+                                <p>A robust C++ and SQL application for efficiently managing student records and grades.
+                                </p>
+                            </div>
+                            <div class="service-item hidden-project" style="display: none;">
+                                <div class="icon"><img src="https://cdn-icons-png.flaticon.com/512/1005/1005141.png"
+                                        alt="Portfolio"></div>
+                                <h3>Personal Portfolio</h3>
+                                <p>A responsive, dark-themed personal website showcasing skills and projects.</p>
+                            </div>
+                            <div class="service-item hidden-project" style="display: none;">
+                                <div class="icon"><img src="https://cdn-icons-png.flaticon.com/512/825/825569.png"
+                                        alt="Weather App"></div>
+                                <h3>Weather Forecast App</h3>
+                                <p>A Python-based tool that fetches real-time weather data using APIs.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="comingSoonModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-icon">🚧</span>
+            <h2>Under Development</h2>
+            <p>We are working hard to build this feature for BTECH Launchpad. Stay tuned, something amazing is coming
+                soon!</p>
+            <button class="close-btn" onclick="closeComingSoon()">Got it!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
